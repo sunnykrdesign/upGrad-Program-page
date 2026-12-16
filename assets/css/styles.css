@@ -838,3 +838,12 @@ html[data-ai="plain"] .ai .ray { display: none; }
 .ver-sw select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 767px) { .review { left: .75rem; bottom: 5.25rem; } }
 @media (max-width: 420px) { .ver-sw span { display: none; } .ver-sw { padding-left: .375rem; } }
+
+/* Carousel clipping fix: give cards room to lift and cast their shadow inside the scroll area,
+   and let photos carry their own corner radius so they never poke past the card's corners. */
+.rail { padding: 1.25rem 1.25rem 3.5rem; margin: -1.25rem -1.25rem -3.5rem; scroll-padding-inline: 1.25rem; }
+.rail + .rail-ctrl, .rail + .rail-ctrl + .nudge, .rail + .rail-ctrl[hidden] + .nudge { position: relative; z-index: 1; }
+.topic > img { border-radius: var(--r-card) var(--r-card) 0 0; }
+@media (max-width: 767px) {
+  .rail { padding: 1.25rem var(--page-pad) 3.5rem; margin: -1.25rem calc(-1 * var(--page-pad)) -3.5rem; scroll-padding-inline: var(--page-pad); }
+}

@@ -144,7 +144,7 @@ body { background: #fff; }
 .chip-red { height: 2.5rem; padding: 0 1.125rem; }
 
 /* Research cards: inset rounded photo */
-.topic img { margin: .5rem .5rem 0; width: calc(100% - 1rem); border-radius: 1.375rem; }
+.topic > img { margin: .5rem .5rem 0; width: calc(100% - 1rem); border-radius: 1.375rem; }
 .topic:hover img { scale: 1; }
 .topic-body { padding: 1.375rem 1.5rem 1.5rem; }
 .arrows button { box-shadow: var(--shadow-soft); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease), opacity var(--dur-fast); }
@@ -245,8 +245,7 @@ body { background: #fff; }
   .qa details { padding: 0 1.125rem; }
   .qa .ans { padding-right: 0; }
   .steps i { width: 3rem; height: 3rem; font-size: 1rem; }
-  .rail { margin-inline: calc(-1 * (var(--page-pad) - var(--inset))); padding-inline: calc(var(--page-pad) - var(--inset)); }
-  #research .rail, #works .rail { margin-inline: calc(-1 * var(--page-pad)); padding-inline: var(--page-pad); }
+  .sec-alt .rail, .sec-dark .rail { margin-inline: calc(-1 * (var(--page-pad) - var(--inset))); padding-inline: calc(var(--page-pad) - var(--inset)); scroll-padding-inline: calc(var(--page-pad) - var(--inset)); }
   .adv li:hover, .recog li:hover, .perks li:hover, .topic:hover, .track:hover, .book:hover, .faculty li:hover { translate: none; }
   .btn:hover { transform: none; }
   body { padding-bottom: 5.5rem; }
