@@ -781,3 +781,44 @@ details[open] > summary .pm::after { transform: rotate(0); }
   .ai { width: 2.625rem; height: 2.625rem; }
   .adv li { grid-template-columns: 3.5rem minmax(0, 1fr); }
 }
+
+/* Animated icons outside the Advantage section: hero snapshot, structure perks, prompt strips */
+.enquiry .ico { width: 3.25rem; height: 3.25rem; color: var(--black); }
+.enquiry .ai { width: 2.5rem; height: 2.5rem; }
+.perks .tile, .perks li:hover .tile { width: 3.5rem; height: 3.5rem; border-radius: var(--r-card); background: var(--soft); color: var(--black); }
+.perks .ai { width: 2.625rem; height: 2.625rem; }
+.nudge-ico { width: 3.25rem; height: 3.25rem; color: var(--black); }
+.nudge-ico .ai { width: 2.375rem; height: 2.375rem; }
+.ai .swing, .ai .hand-m, .ai .hand-h, .ai .ring, .ai .drop { transform-box: view-box; transform-origin: 24px 24px; }
+.ai .swing { transform-origin: 43px 19px; }
+.play .ai .swing { animation: ai-swing 2.4s both; }
+.play .ai .hand-m { animation: ai-hand-m 2.4s cubic-bezier(.5, 0, .2, 1) both; }
+.play .ai .hand-h { animation: ai-hand-h 2.4s cubic-bezier(.5, 0, .2, 1) both; }
+.play .ai .ring { animation: ai-ring 2.4s both; }
+.play .ai .drop { animation: ai-drop 2.4s both; }
+@keyframes ai-swing { 0% { transform: none; } 14% { transform: rotate(22deg); } 28% { transform: rotate(-16deg); } 42% { transform: rotate(10deg); } 56% { transform: rotate(-5deg); } 70%, 100% { transform: none; } }
+@keyframes ai-hand-m { 0%, 6% { transform: none; } 60%, 100% { transform: rotate(360deg); } }
+@keyframes ai-hand-h { 0%, 6% { transform: none; } 60%, 72% { transform: rotate(30deg); } 96%, 100% { transform: none; } }
+@keyframes ai-ring { 0%, 6% { transform: none; } 12% { transform: rotate(-12deg); } 20% { transform: rotate(11deg); } 28% { transform: rotate(-9deg); } 36% { transform: rotate(7deg); } 44% { transform: rotate(-4deg); } 54%, 100% { transform: none; } }
+@keyframes ai-drop {
+  0% { transform: none; animation-timing-function: ease-out; }
+  12% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
+  28% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2, 1.6, .4, 1); }
+  46%, 100% { transform: none; }
+}
+
+/* Review switch: icon animation on / off */
+.ai-sw { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; display: flex; align-items: center; gap: .625rem; padding: .375rem .375rem .375rem .875rem; background: rgba(30,30,30,.94); color: #fff; border-radius: var(--r-round); font-size: .8125rem; line-height: 1; font-weight: var(--fw-medium); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+.ai-sw span { opacity: .78; }
+.ai-sw div { display: flex; padding: 3px; border-radius: var(--r-round); background: rgba(255,255,255,.12); }
+.ai-sw button { height: 1.875rem; padding: 0 .875rem; border-radius: var(--r-round); color: #fff; font-weight: var(--fw-medium); }
+.ai-sw button[aria-pressed="true"] { background: #fff; color: var(--black); }
+.ai-sw button:focus-visible { outline-color: #fff; }
+html[data-ai="off"] .ai .a { stroke-dashoffset: 1; }
+@media (max-width: 767px) {
+  .ai-sw { bottom: 5.25rem; left: .75rem; }
+  .enquiry .ico { width: 2.5rem; height: 2.5rem; } .enquiry .ai { width: 2rem; height: 2rem; }
+  .nudge-ico { width: 3rem; height: 3rem; } .nudge-ico .ai { width: 2.125rem; height: 2.125rem; }
+}
+/* Gap longer than the path so no round-cap dot shows at rest */
+.ai .a { stroke-dasharray: 1 2; }
