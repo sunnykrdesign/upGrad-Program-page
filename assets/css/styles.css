@@ -58,7 +58,7 @@ h1, h2, h3, h4 { font-weight: var(--fw-medium); color: var(--text-heading); lett
 .subnav-tabs::-webkit-scrollbar { display: none; }
 .subnav-tabs a { position: relative; display: flex; align-items: center; white-space: nowrap; color: var(--text-meta); font-weight: var(--fw-medium); font-size: 0.9375rem; transition: color var(--dur-fast); }
 .subnav-tabs a:hover { color: var(--black); }
-.subnav-tabs a[aria-current="true"] { color: var(--red-500); }
+.subnav-tabs a[aria-current="true"] { color: var(--red-shade-1); }
 .subnav-tabs a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red-500); border-radius: 2px 2px 0 0; }
 
 /* ---------- Hero ---------- */
@@ -854,3 +854,9 @@ html[data-ai="plain"] .ai .ray { display: none; }
 .stats strong { font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.02em; }
 .stats span { line-height: 1.125rem; }
 .side .stats + .caps { margin-top: var(--uG-28); }
+
+/* Section tabs bar: frosted and translucent, so the page shows through as it scrolls underneath */
+.subnav { background: rgba(255,255,255,.7); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom-color: rgba(0,0,0,.08); }
+.subnav-tabs a { color: var(--grey-1); }
+.subnav-tabs a[aria-current="true"] { color: var(--red-shade-1); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .subnav { background: rgba(255,255,255,.96); } }
