@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Figtree stands in for the licensed CircularXX TT; Noto Sans covers currency glyphs. -->
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Merriweather:ital,wght@1,400&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
@@ -86,7 +86,7 @@
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-star-fill"/></svg>WASC: the same accreditor as Stanford, UC Berkeley, and USC</li>
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-star-fill"/></svg>WES recognized across Canada, Singapore, UAE, and beyond</li>
         </ul>
-        <h1>You’ve earned the expertise. Now turn it into <span class="hl">influence.</span></h1>
+        <h1><span>You’ve earned the expertise.</span> <span>Now turn it into <span class="hl">influence.</span></span></h1>
         <p class="hero-sub">Doctor of Business Administration, 100% online, with dedicated research supervision from topic selection to dissertation defense.</p>
         <span class="hero-tag">Designed for senior professionals</span>
       </div>
@@ -611,6 +611,20 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+
+  /* Scroll reveal, with a sweep fallback for viewers where IntersectionObserver does not fire */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    var rv = $$('.sec-head, .who, .elig, .nudge, .banner img, .adv li, .transform, .cred > *, .recog li, .regions li, .wes, .topic, .phase, .perks li, .acc details, .side, .track, .book, .fee, .faculty li, .story, .steps li, .faq > *');
+    var show = function (el) { if (el.classList.contains('in')) return; el.classList.add('in'); setTimeout(function () { el.style.transitionDelay = ''; }, 1200); };
+    rv.forEach(function (el) { el.classList.add('rv'); var i = [].indexOf.call(el.parentNode.children, el); el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms'; });
+    var sweep = function () { var vh = innerHeight; rv.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < vh - 30 && r.bottom > 0) show(el); }); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { show(x.target); io.unobserve(x.target); } }); }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+      rv.forEach(function (el) { io.observe(el); });
+    }
+    addEventListener('scroll', sweep, { passive: true }); addEventListener('resize', sweep); addEventListener('load', sweep); sweep();
+  }
 
   /* Sticky nav: shadow when stuck + scroll-spy */
   var subnav = $('#subnav'), links = $$('.subnav-tabs a');
