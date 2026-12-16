@@ -614,7 +614,7 @@
 </section>
 </main>
 
-<div class="ai-sw" role="group" aria-label="Icon animation (review control)"><span>Icon animation</span><div><button type="button" data-ai-set="on" aria-pressed="true">On</button><button type="button" data-ai-set="off" aria-pressed="false">Off</button></div></div>
+<div class="ai-sw" role="group" aria-label="Icon animation (review control)"><span>Icon animation</span><div><button type="button" data-ai-set="on" aria-pressed="true">With splash</button><button type="button" data-ai-set="plain" aria-pressed="false">No splash</button><button type="button" data-ai-set="off" aria-pressed="false">Off</button></div></div>
 
 <div class="mbar">
   <a href="#" class="btn btn-sec"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg>Brochure</a>
@@ -641,7 +641,7 @@
   }
 
   /* Animated icons: play the draw-in / burst sequence once when seen and again on hover or tap.
-     A review switch (bottom-left) turns the animation off; the choice is remembered in this browser. */
+     A review switch (bottom-left) picks: with the splash rays, without them, or off; the choice is remembered in this browser. */
   (function () {
     var root = document.documentElement, KEY = 'icon-motion', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hosts = $$('.adv li, .enquiry li, .perks li, .nudge').filter(function (el) { return $('.ai', el); });
@@ -652,7 +652,7 @@
       root.setAttribute('data-ai', v);
       sw.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ai-set') === v)); });
       if (v === 'off') hosts.forEach(function (el) { el.classList.remove('play'); });
-      else if (save) { hosts.forEach(function (el) { el._seen = false; }); check(); }
+      else if (save) { hosts.forEach(function (el) { el._seen = false; el.classList.remove('play'); }); check(); }
       if (save) { try { localStorage.setItem(KEY, v); } catch (e) {} }
     }
     hosts.forEach(function (el) {
@@ -664,7 +664,7 @@
     function check() { hosts.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight - 60 && r.bottom > 0) el._first(); }); }
     sw.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-ai-set'), true); }); });
     var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-    set(saved === 'off' || (saved !== 'on' && still) ? 'off' : 'on', false);
+    set(saved === 'on' || saved === 'plain' || saved === 'off' ? saved : (still ? 'off' : 'on'), false);
     addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('load', check); check();
   })();
 

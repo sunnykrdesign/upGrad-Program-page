@@ -822,3 +822,6 @@ html[data-ai="off"] .ai .a { stroke-dashoffset: 1; }
 }
 /* Gap longer than the path so no round-cap dot shows at rest */
 .ai .a { stroke-dasharray: 1 2; }
+/* Review switch option: animate without the burst rays */
+html[data-ai="plain"] .ai .ray { display: none; }
+@media (max-width: 420px) { .ai-sw span { display: none; } .ai-sw { padding-left: .375rem; } }
