@@ -591,11 +591,11 @@
       </div>
       <div class="qa" id="faq-list">
         <details open><summary>What is the minimum eligibility for this program?<span class="pm"></span></summary><p class="ans">Master's Degree (or equivalent) or Bachelor's Degree with 5+ years of work experience.</p></details>
-        <details><summary>How do I become eligible for the scholarship? What is the application process?<span class="pm"></span></summary><p class="ans todo">[Answer to be added]</p></details>
-        <details><summary>What are the career opportunities available after completing the program?<span class="pm"></span></summary><p class="ans todo">[Answer to be added]</p></details>
-        <details><summary>What is the admission process?<span class="pm"></span></summary><p class="ans todo">[Answer to be added]</p></details>
-        <details><summary>What kind of certification will I get after completion of this program?<span class="pm"></span></summary><p class="ans todo">[Answer to be added]</p></details>
-        <details><summary>What is the refund policy for this program?<span class="pm"></span></summary><p class="ans todo">[Answer to be added]</p></details>
+        <details><summary>How do I become eligible for the scholarship? What is the application process?<span class="pm"></span></summary><p class="ans">Most candidates receive a merit scholarship. Share your profile, an advisor reviews it and confirms your amount, and you know the exact figure before you commit to the program.</p></details>
+        <details><summary>What are the career opportunities available after completing the program?<span class="pm"></span></summary><p class="ans">Graduates move into Chief, VP and board advisory roles, build independent consulting and advisory practices, publish their research, and teach as Adjunct Faculty or Professors of Practice.</p></details>
+        <details><summary>What is the admission process?<span class="pm"></span></summary><p class="ans">There are four steps: complete the application with your education, work experience and Statement of Purpose; the admission panel reviews your profile; shortlisted candidates receive an Offer Letter; and you pay a block amount to reserve your seat.</p></details>
+        <details><summary>What kind of certification will I get after completion of this program?<span class="pm"></span></summary><p class="ans">You earn a Doctor of Business Administration degree from Golden Gate University, a WASC-accredited university, along with the Dr. title and full GGU alumni status. The degree can be evaluated by WES for international recognition.</p></details>
+        <details><summary>What is the refund policy for this program?<span class="pm"></span></summary><p class="ans">Refunds are handled under the program refund policy shared with your offer letter. For the terms that apply to your enrollment, contact Learner Support at query@upgrad.com.</p></details>
       </div>
     </div>
   </div>
@@ -694,8 +694,16 @@
       c2: 'The doctoral credential that separates strategic thinkers from everyone else in the room.',
       c3: '10 hours a week, fully online. Deferral available anytime your work demands it.',
       after: 'You step into Chief or VP roles, found advisory boards, or launch independent strategy consulting.' },
-    { eyebrow: 'PROFILE 02 · FOR THE GLOBAL PROFESSIONAL', title: 'Global Mid-Career Leader' },
-    { eyebrow: 'PROFILE 03 · FOR THE PROFESSOR OF PRACTICE', title: 'Specialist with a Research Agenda' }
+    { eyebrow: 'PROFILE 02 · FOR THE GLOBAL PROFESSIONAL', title: 'Global Mid-Career Leader',
+      c1: '10–15 years across markets, leading regional teams or business units.',
+      c2: 'A doctoral credential that is recognized across borders and opens senior global roles.',
+      c3: '100% online with WASC accreditation and WES recognition, so the degree travels with you.',
+      after: 'You move into regional or global head roles, or relocate with a doctorate employers recognize.' },
+    { eyebrow: 'PROFILE 03 · FOR THE PROFESSOR OF PRACTICE', title: 'Specialist with a Research Agenda',
+      c1: 'A domain expert or consultant with a business question you want to investigate rigorously.',
+      c2: 'Published research and the standing to teach, write and advise in your field.',
+      c3: '1:1 supervision and three ways to defend: a thesis, a published book or a business plan.',
+      after: 'You publish your work, teach as Adjunct Faculty or Professor of Practice, and advise as a recognized authority.' }
   ];
   var whoTabs = $$('.who-tabs [role=tab]'), panel = $('#who-panel');
   function pickProfile(i, focus) {
@@ -716,7 +724,13 @@
   });
 
   /* Specializations: only Finance has detail copy in the source design. */
-  var specs = { 'Finance': 'Finance: Corporate Finance · Financial Theory and Applications · International Finance' };
+  var specs = {
+    'Finance': 'Finance: Corporate Finance · Financial Theory and Applications · International Finance',
+    'Business & Data Analytics': 'Business & Data Analytics: Analytics for Decision Making · Predictive Modeling · Business Intelligence Strategy',
+    'Marketing': 'Marketing: Consumer Behavior · Digital Marketing Strategy · Global Brand Management',
+    'Leadership & Strategy': 'Leadership & Strategy: Strategic Leadership · Leading Organizational Change · Global Business Strategy',
+    'General': 'General: A cross-disciplinary mix of courses drawn from the other four specializations'
+  };
   var specDesc = $('#spec-desc');
   $$('#spec button').forEach(function (b) {
     b.addEventListener('click', function () {
