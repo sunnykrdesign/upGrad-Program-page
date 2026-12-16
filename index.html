@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doctor of Business Administration | Golden Gate University | upGrad</title>
 <meta name="description" content="Doctor of Business Administration from Golden Gate University. 100% online, with dedicated research supervision from topic selection to dissertation defense.">
-<meta name="claude:search" content="Program page for the Golden Gate University Doctor of Business Administration (DBA) on upGrad, restyled to the upGrad design system. Covers who it is for, advantages, credentials, global recognition, research topics, program structure, curriculum, dissertation tracks, tuition fee, faculty, graduate stories, how to apply and FAQs. Also called a course page or programme landing page.">
+<meta name="claude:search" content="Program page for the Golden Gate University Doctor of Business Administration (DBA) on upGrad, restyled to the upGrad design system. A review control switches between two visual versions (V1, and a rounder, more premium V2) and sets the icon animation style. Covers who it is for, advantages, credentials, global recognition, research topics, program structure, curriculum, dissertation tracks, tuition fee, faculty, graduate stories, how to apply and FAQs. Also called a course page or programme landing page.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/v2.css" id="v2css" disabled>
+<script>
+/* Design version (review control): V1 is the base page, V2 layers v2.css on top. Applied before first paint. */
+(function () { var v = '1'; try { v = localStorage.getItem('design-ver') === '2' ? '2' : '1'; } catch (e) {} document.documentElement.setAttribute('data-ver', v); document.getElementById('v2css').disabled = v !== '2'; })();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -40,7 +45,7 @@
 </defs></svg>
 
 <header class="hdr">
-  <div class="wrap">
+  <div class="wrap"><div class="bar">
     <a href="#" class="logo" aria-label="upGrad home">upGrad</a>
     <nav class="hdr-nav" aria-label="Primary">
       <button type="button" class="pill" aria-haspopup="true">Programs <svg class="icon icon-s" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
@@ -49,11 +54,11 @@
       <button type="button" aria-haspopup="true">More <svg class="icon icon-s" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
     </nav>
     <a href="#" class="btn btn-black btn-sm">Sign Up</a>
-  </div>
+  </div></div>
 </header>
 
 <nav class="subnav" id="subnav" aria-label="Program sections">
-  <div class="wrap">
+  <div class="wrap"><div class="bar">
     <span class="subnav-name">GGU · DBA</span>
     <div class="subnav-tabs">
       <a href="#overview" aria-current="true">Overview</a>
@@ -66,7 +71,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <a href="#apply" class="btn btn-red btn-sm">Apply Now</a>
-  </div>
+  </div></div>
 </nav>
 
 <main>
@@ -614,7 +619,10 @@
 </section>
 </main>
 
-<div class="ai-sw" role="group" aria-label="Icon animation (review control)"><span>Icon animation</span><div><button type="button" data-ai-set="on" aria-pressed="true">With splash</button><button type="button" data-ai-set="plain" aria-pressed="false">No splash</button><button type="button" data-ai-set="off" aria-pressed="false">Off</button></div></div>
+<div class="review">
+  <label class="ver-sw"><span>Design</span><select id="ver" aria-label="Design version"><option value="1">V1</option><option value="2">V2</option></select></label>
+  <div class="ai-sw" role="group" aria-label="Icon animation (review control)"><span>Icon animation</span><div><button type="button" data-ai-set="on" aria-pressed="true">With splash</button><button type="button" data-ai-set="plain" aria-pressed="false">No splash</button><button type="button" data-ai-set="off" aria-pressed="false">Off</button></div></div>
+</div>
 
 <div class="mbar">
   <a href="#" class="btn btn-sec"><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg>Brochure</a>
@@ -666,6 +674,18 @@
     var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
     set(saved === 'on' || saved === 'plain' || saved === 'off' ? saved : (still ? 'off' : 'on'), false);
     addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('load', check); check();
+  })();
+
+  /* Design version dropdown */
+  (function () {
+    var sel = $('#ver'), root = document.documentElement, link = $('#v2css');
+    sel.value = root.getAttribute('data-ver') === '2' ? '2' : '1';
+    sel.addEventListener('change', function () {
+      var v = sel.value === '2' ? '2' : '1';
+      root.setAttribute('data-ver', v); link.disabled = v !== '2';
+      try { localStorage.setItem('design-ver', v); } catch (e) {}
+      setTimeout(function () { dispatchEvent(new Event('resize')); }, 60);
+    });
   })();
 
   /* Sticky nav: shadow when stuck + scroll-spy */

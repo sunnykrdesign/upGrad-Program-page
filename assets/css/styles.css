@@ -816,7 +816,7 @@ details[open] > summary .pm::after { transform: rotate(0); }
 .ai-sw button:focus-visible { outline-color: #fff; }
 html[data-ai="off"] .ai .a { stroke-dashoffset: 1; }
 @media (max-width: 767px) {
-  .ai-sw { bottom: 5.25rem; left: .75rem; }
+  .ai-sw { bottom: auto; left: auto; }
   .enquiry .ico { width: 2.5rem; height: 2.5rem; } .enquiry .ai { width: 2rem; height: 2rem; }
   .nudge-ico { width: 3rem; height: 3rem; } .nudge-ico .ai { width: 2.125rem; height: 2.125rem; }
 }
@@ -825,3 +825,16 @@ html[data-ai="off"] .ai .a { stroke-dashoffset: 1; }
 /* Review switch option: animate without the burst rays */
 html[data-ai="plain"] .ai .ray { display: none; }
 @media (max-width: 420px) { .ai-sw span { display: none; } .ai-sw { padding-left: .375rem; } }
+
+/* Wrappers used by V2's floating bars; inert in V1 */
+.hdr .bar, .subnav .bar { display: contents; }
+
+/* Review controls: design version dropdown + icon animation switch */
+.review { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; max-width: calc(100vw - 2rem); }
+.review .ai-sw { position: static; }
+.ver-sw { display: flex; align-items: center; gap: .625rem; padding: .375rem .375rem .375rem .875rem; background: rgba(30,30,30,.94); color: #fff; border-radius: var(--r-round); font-size: .8125rem; line-height: 1; font-weight: var(--fw-medium); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+.ver-sw span { opacity: .78; }
+.ver-sw select { -webkit-appearance: none; appearance: none; height: 2.25rem; padding: 0 2rem 0 .875rem; border: 0; border-radius: var(--r-round); font: inherit; font-weight: var(--fw-medium); color: var(--black); cursor: pointer; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E") no-repeat right .625rem center / 1rem; }
+.ver-sw select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 767px) { .review { left: .75rem; bottom: 5.25rem; } }
+@media (max-width: 420px) { .ver-sw span { display: none; } .ver-sw { padding-left: .375rem; } }
