@@ -847,3 +847,10 @@ html[data-ai="plain"] .ai .ray { display: none; }
 @media (max-width: 767px) {
   .rail { padding: 1.25rem var(--page-pad) 3.5rem; margin: -1.25rem calc(-1 * var(--page-pad)) -3.5rem; scroll-padding-inline: var(--page-pad); }
 }
+
+/* Curriculum stats: an even 2×2 tile grid with hairline dividers instead of loose numbers */
+.stats { gap: 1px; padding: 0; background: var(--border-default); border: 1px solid var(--border-default); border-radius: var(--r-md); overflow: hidden; }
+.stats li { display: flex; flex-direction: column; justify-content: flex-start; gap: .125rem; padding: 1rem 1.125rem 1.125rem; background: #fff; }
+.stats strong { font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.02em; }
+.stats span { line-height: 1.125rem; }
+.side .stats + .caps { margin-top: var(--uG-28); }
