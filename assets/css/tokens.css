@@ -1,0 +1,218 @@
+/* ==========================================================================
+   upGrad Design System — tokens.css
+   Source: upGrad Design System + upGrad Website Figma libraries, live upgrad.com,
+   redesigned homepage file. † = visually inferred.
+   Usage: include once; build with var(--…) only.
+   Sizing is rem-based: the root font-size steps 16 → 15 → 14 px like production,
+   and spacing tokens switch to ×0.7 at ≤480 px.
+   ========================================================================== */
+
+/* Fonts: production self-hosts CircularXX TT (Book 450, Medium 500, Bold 700).
+   In sandboxes, load Figtree + Merriweather from Google Fonts as stand-ins:
+   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Merriweather:ital,wght@1,400;1,700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet"> */
+
+:root {
+  /* ---------- Typeface ---------- */
+  --font-sans: "CircularXX TT", "Circular XX", "Figtree", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* Noto Sans supplies ₹ */
+  --font-accent: "Merriweather", Georgia, serif; /* hero accent only, italic */
+  --fw-book: 400;      /* use 450 if CircularXX TT Book is registered at its true weight */
+  --fw-medium: 500;
+  --fw-bold: 700;      /* rare */
+  --tracking: -0.01em;
+
+  /* ---------- Brand red ---------- */
+  --red-tint-1: #FCD5D8;
+  --red-tint-2: #F8ABB1;
+  --red-tint-3: #FF7581;
+  --red-tint-4: #F15663;   /* hover */
+  --red-500:    #EE2C3C;   /* brand primary */
+  --red-shade-1:#BE2330;   /* pressed; small red text */
+  --red-shade-2:#8F1A24;
+  --red-shade-3:#5F1218;
+  --red-shade-4:#30090C;
+  --red-cta-end:#DA202F;
+
+  /* ---------- Secondary ---------- */
+  --purple-tint-1:#F4E5FF; --purple-tint-2:#E1C9F5; --purple-tint-3:#B584DB; --purple-tint-4:#8841C0;
+  --purple-500:#6A11B0; --purple-shade-1:#550E8D; --purple-shade-2:#400A6A; --purple-shade-3:#2A0746; --purple-shade-4:#150323;
+  --pink-tint-1:#F3D0DF; --pink-tint-2:#E8A1BE; --pink-tint-3:#DC719E; --pink-tint-4:#D1427D;
+  --pink-500:#C5135D; --pink-shade-1:#9E0F4A; --pink-shade-2:#760B38; --pink-shade-3:#4F0825; --pink-shade-4:#270413;
+
+  /* ---------- Neutrals ---------- */
+  --white:#FFFFFF;
+  --grey-7:#F5F5F5;  /* disabled bg */
+  --grey-6:#F2F2F2;  /* search field, dividers */
+  --grey-5:#E6E6E6;  /* default border, disabled CTA */
+  --grey-4:#CCCCCC;  /* secondary border, disabled text */
+  --grey-3:#999999;  /* placeholder */
+  --grey-2:#666666;  /* meta */
+  --grey-1:#333333;  /* body */
+  --black:#000000;
+  --ink:#1E1E1E;          /* homepage near-black text / dark section */
+  --surface-alt:#F9F9F9;  /* alternating section bg, header pill, chips */
+  --topbar:#171717;
+  --footer-bg:#191E27;
+
+  /* ---------- State ---------- */
+  --success:#3F9161; --success-bg:#DCF0E4;
+  --warning:#DB8708; --warning-bg:#FFECCF;
+  --error:#EA0C0C;   --error-bg:#FFD4D4;
+
+  /* ---------- Semantic roles ---------- */
+  --text-heading: var(--black);
+  --text-body: var(--grey-1);
+  --text-meta: var(--grey-2);
+  --text-placeholder: var(--grey-3);
+  --text-disabled: var(--grey-4);
+  --text-highlight: var(--red-500);
+  --text-school: #F54251;
+  --text-accent-purple: var(--purple-500);
+  --text-headline-tag: var(--pink-500);
+  --border-default: var(--grey-5);
+  --border-strong: var(--grey-4);
+  --divider: var(--grey-6);
+  --bg-accent-1:#FCF0F1; --bg-accent-2:#FCF1F5; --bg-accent-3:#F5F1FE;
+  --bg-mega-card:#FEF3F4;
+  --rating:#FCBC05;
+  --linkedin:#0A66C2;
+
+  /* Tag pairs (bg / fg) */
+  --tag-orange-bg:#FFECD3; --tag-orange:#FF5C01;
+  --tag-purple-bg:#F4DEFF; --tag-purple:#6100DC;
+  --tag-blue-bg:#DBFCFE;   --tag-blue:#0170D7;
+  --tag-green-bg:#DCF5E7;  --tag-green:#0A9044;
+
+  /* Edge-story palette (homepage) */
+  --edge-1:#000000; --edge-2:#660202; --edge-3:#1945B0; --edge-4:#024F29;
+  --edge-2-accent:#F4A3A3; --edge-3-accent:#B9CCFB; --edge-4-accent:#6EE7A0; /* † */
+
+  /* ---------- Gradients ---------- */
+  --grad-cta: linear-gradient(180deg, #EE2C3C 0%, #DA202F 100%);
+  --grad-100: linear-gradient(90deg, #EE2C3C 0%, #C5135D 50%, #6A11B0 100%); /* † stop positions */
+  --grad-24: linear-gradient(90deg, #FBCCD0 0%, #F1C6D8 50%, #DBC6EC 100%);
+  --grad-12: linear-gradient(90deg, #FDE6E8 0%, #F8E3EC 50%, #EDE2F6 100%);
+  --grad-section: linear-gradient(180deg, #F7F4FE 0%, rgba(255,255,255,0) 100%);
+  --grad-banner-navy: linear-gradient(180deg, #001769 0%, #00112E 100%);
+  --grad-banner-purple: linear-gradient(180deg, #2B0154 0%, #15002E 100%);
+  --grad-scrim-navy: linear-gradient(180deg, rgba(11,11,46,0) 0%, rgba(11,11,46,.8) 80%, #0B0B2E 100%);
+  --grad-tag-bestseller: linear-gradient(90deg, #FF9900, #FF5C00);
+  --grad-tag-new: linear-gradient(90deg, #0EC1FA, #0170D7);
+  --grad-tag-popular: linear-gradient(90deg, #C47BFD, #6100DC);
+  --grad-tag-free: linear-gradient(90deg, #1BD497, #00948A);
+  --grad-tag-other: linear-gradient(90deg, #1BD4BE, #00948A);
+
+  /* ---------- Type scale (rem; Base 16 at ≥1440) ---------- */
+  --fs-h1: 3.75rem;   --lh-h1: 4.25rem;
+  --fs-h1-2: 3rem;    --lh-h1-2: 3.375rem;
+  --fs-h2: 2.25rem;   --lh-h2: 2.75rem;
+  --fs-h3: 2rem;      --lh-h3: 2.5rem;
+  --fs-t1: 1.5rem;    --lh-t1: 2rem;
+  --fs-t2: 1.25rem;   --lh-t2: 1.75rem;
+  --fs-t3: 1.125rem;  --lh-t3: 1.5rem;
+  --fs-body-l: 1.25rem;  --lh-body-l: 1.75rem;
+  --fs-body: 1.125rem;   --lh-body: 1.5rem;
+  --fs-body-s: 1rem;     --lh-body-s: 1.375rem;
+  --fs-caption: 0.875rem; --lh-caption: 1.125rem;
+  --fs-caption-s: 0.75rem; --lh-caption-s: 1rem;
+  --fs-btn: 1.125rem;  --lh-btn: 1.5rem;
+  --fs-btn-s: 0.875rem;
+  --fs-section: 1.75rem; --lh-section: 2.25rem; /* homepage section heading 28 */
+
+  /* ---------- Spacing (uG scale, value at 1440) ---------- */
+  --sp-unit: 1rem; /* becomes 0.7× on mobile below */
+  --uG-2: calc(var(--sp-unit) * .125);
+  --uG-4: calc(var(--sp-unit) * .25);
+  --uG-6: calc(var(--sp-unit) * .375);
+  --uG-8: calc(var(--sp-unit) * .5);
+  --uG-10: calc(var(--sp-unit) * .625);
+  --uG-12: calc(var(--sp-unit) * .75);
+  --uG-14: calc(var(--sp-unit) * .875);
+  --uG-16: calc(var(--sp-unit) * 1);
+  --uG-20: calc(var(--sp-unit) * 1.25);
+  --uG-24: calc(var(--sp-unit) * 1.5);
+  --uG-28: calc(var(--sp-unit) * 1.75);
+  --uG-32: calc(var(--sp-unit) * 2);
+  --uG-36: calc(var(--sp-unit) * 2.25);
+  --uG-40: calc(var(--sp-unit) * 2.5);
+  --uG-44: calc(var(--sp-unit) * 2.75);
+  --uG-48: calc(var(--sp-unit) * 3);
+  --uG-56: calc(var(--sp-unit) * 3.5);
+  --uG-64: calc(var(--sp-unit) * 4);
+  --uG-80: calc(var(--sp-unit) * 5);
+  --uG-96: calc(var(--sp-unit) * 6);
+  --uG-100: calc(var(--sp-unit) * 6.25);
+  --uG-128: calc(var(--sp-unit) * 8);
+  --uG-205: calc(var(--sp-unit) * 12.8125);
+
+  --page-pad: var(--uG-100);        /* padding-small */
+  --page-pad-wide: var(--uG-205);   /* padding-large */
+  --content-max: 77.5rem;           /* 1240 @ 16px */
+  --section-pad-y: var(--uG-40);
+  --section-gap: var(--uG-32);
+
+  /* ---------- Radius ---------- */
+  --r-control: 0.5rem;  /* 8: inputs, rectangular CTAs */
+  --r-md: 0.75rem;      /* 12 † */
+  --r-card: 1rem;       /* 16: content cards, modals */
+  --r-card-lg: 1.5rem;  /* 24: homepage cards */
+  --r-pill: 2.5rem;     /* 40: chips, search, header */
+  --r-round: 9999px;
+
+  /* ---------- Sizes ---------- */
+  --cta-h: 2.75rem;      /* 44 */
+  --cta-pill-h: 2rem;    /* 32 homepage pill */
+  --input-h: 3rem;       /* 48 */
+  --chip-h: 2.5rem;      /* 40 */
+  --icon-s: 1rem; --icon-m: 1.25rem; --icon-l: 1.5rem; --icon-xl: 2rem;
+
+  /* ---------- Shadows ---------- */
+  --shadow-xs: 0 2px 4px rgba(9,30,66,.08), 0 3px 6px rgba(9,30,66,.03);
+  --shadow-search: 0 8px 12px rgba(9,30,66,.08), 0 2px 6px rgba(9,30,66,.04);
+  --shadow-card: 0 12px 28px rgba(42,7,70,.06);
+  --shadow-sm: 0 -8px 20px rgba(42,7,70,.02), 0 16px 32px rgba(42,7,70,.06);
+  --shadow-md: -2px 6px 40px rgba(42,7,70,.04), 0 16px 28px rgba(42,7,70,.06);
+  --shadow-lg: 0 32px 68px rgba(85,14,141,.08), 0 -12px 40px rgba(85,14,141,.04);
+  --shadow-cta: 0 12px 40px rgba(190,35,48,.12);
+  --shadow-hard-pink: 0 6px 0 #F8E3EC;
+  --shadow-icon-btn: 0 16px 28px rgba(0,0,0,.04), 0 -5px 40px rgba(0,0,0,.04);
+  --shadow-bottom-bar: 0 -4px 16px rgba(0,0,0,.08); /* † */
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(.2,.0,.2,1);
+  --dur-fast: 150ms; --dur: 250ms; --dur-drawer: 300ms; --dur-carousel: 480ms; --dur-sheet: 500ms;
+
+  /* ---------- Focus ---------- */
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--red-500);
+}
+
+/* Root scaling like production */
+html { font-size: 16px; }
+@media (max-width: 1439px) { html { font-size: 15px; } }
+@media (max-width: 1366px) { html { font-size: 14px; } }
+@media (max-width: 480px)  {
+  html { font-size: 14px; }
+  :root {
+    --sp-unit: 0.8rem;            /* 11.2px → spacing ×0.7 vs 1440 */
+    --page-pad: 1rem;             /* 14px gutters */
+    --content-max: 100%;
+    --cta-h: 2.857rem;            /* 40px */
+    --r-control: 0.5rem;          /* 7px */
+    --r-card-lg: 1.5rem;          /* 21px */
+    --fs-section: 1.286rem;       /* 18px */
+    --lh-section: 1.714rem;
+  }
+}
+
+/* Base */
+body {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-book);
+  letter-spacing: var(--tracking);
+  color: var(--text-body);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
