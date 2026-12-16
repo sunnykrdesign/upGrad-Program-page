@@ -649,3 +649,59 @@ details[open] > summary .pm::after { transform: rotate(0); }
   .faculty img { box-shadow: 0 0 0 3px #fff, 0 0 0 4px #F1C6D8; }
   .adv li:hover, .recog li:hover, .perks li:hover, .topic:hover, .track:hover, .book:hover, .faculty li:hover, .story:hover { translate: none; }
 }
+
+/* ==========================================================================
+   Palette pass — strict upGrad core colours only: red #EE2C3C, black, greys,
+   white, with the pink tints (#FCF0F1 / #FEF3F4) as the one soft fill.
+   No purple, navy or multi-colour gradients.
+   ========================================================================== */
+:root { --soft: #FCF0F1; --soft-2: #FEF3F4; }
+
+/* Headings and numerals: flat upGrad red */
+.sec-head h2 .hl, .faq h2 .hl, .recog strong, .stats strong { background: none; -webkit-text-fill-color: currentColor; color: var(--red-500); }
+.sec-dark .sec-head h2 .hl, .transform h3 span { background: none; -webkit-text-fill-color: currentColor; color: var(--red-tint-4); }
+.recog li::before { background: var(--red-500); }
+
+/* Hero: neutral black scrim, headline in Circular with a red highlight */
+.hero { background: #000; }
+.hero::before { background: linear-gradient(100deg, rgba(0,0,0,.90) 0%, rgba(0,0,0,.68) 48%, rgba(0,0,0,.28) 100%), linear-gradient(0deg, rgba(0,0,0,.5), rgba(0,0,0,0) 40%); }
+.hero h1 .hl { font-family: inherit; font-style: normal; font-weight: var(--fw-medium); letter-spacing: inherit; background: none; -webkit-text-fill-color: currentColor; color: var(--red-tint-4); padding: 0; }
+.enquiry { box-shadow: 0 32px 68px rgba(0,0,0,.35); }
+.enquiry .ico, .tile { background: var(--soft); }
+
+/* Sections: white and #F9F9F9 only */
+#advantage, #structure, #fee { background: var(--surface-alt); }
+
+/* Soft fills */
+.nudge { background: var(--soft); border-color: #FCD5D8; box-shadow: none; }
+.nudge::after { display: none; }
+.after { background: var(--grey-7); }
+.after b { color: var(--red-shade-1); }
+.chip-red, .eyebrow { background: var(--soft); }
+.chips li { background: var(--grey-7); color: var(--grey-1); }
+.cred-img { background: linear-gradient(180deg, #F2F2F2 0%, #F9F9F9 100%); }
+.cred-img img, .wes img { box-shadow: 0 24px 48px rgba(0,0,0,.14); }
+.checks .icon { color: var(--red-500); }
+.elig { background: var(--success-bg); }
+
+/* Dark moments: flat upGrad near-black / black */
+.transform { background: var(--ink); box-shadow: none; }
+.transform .checks .icon, .merit .checks .icon { color: var(--red-tint-4); }
+.track-dark, .merit { background: var(--ink); }
+.track-dark .caps-red, .merit-top .caps { color: var(--red-tint-4); }
+.sec-dark { background: var(--ink); }
+.story .q { fill: var(--red-500); }
+
+/* Timeline: red ramp */
+.phase:nth-child(3)::before { background: var(--red-500); }
+
+/* Accordions: red active state */
+.acc details[open] { border-color: var(--red-tint-2); background: #fff; box-shadow: var(--shadow-xs); }
+.acc details[open] .ttl, .qa details[open] summary, .qa summary:hover { color: var(--red-shade-1); }
+
+/* Shadows: neutral, soft */
+:root { --lift: 0 16px 32px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.04); }
+.who, .side, .fee:not(.merit), .banner img { box-shadow: 0 12px 28px rgba(0,0,0,.06); }
+.faculty img { box-shadow: 0 0 0 4px #fff, 0 0 0 6px #FCD5D8; }
+.plans li:first-child { box-shadow: 0 6px 0 #FCD5D8; }
+@media (max-width: 767px) { .hero::before { background: linear-gradient(180deg, rgba(0,0,0,.82), rgba(0,0,0,.7)); } .faculty img { box-shadow: 0 0 0 3px #fff, 0 0 0 4px #FCD5D8; } }
