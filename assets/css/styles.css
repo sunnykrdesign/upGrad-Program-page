@@ -725,3 +725,59 @@ details[open] > summary .pm::after { transform: rotate(0); }
   .dna .btn { width: 100%; }
 }
 .banner .dna > img { border-radius: 0; box-shadow: none; max-width: none; margin: 0; }
+
+/* ==========================================================================
+   Animated two-tone icons (Advantage section)
+   Black line icon; one inner detail redraws in upGrad red, with a small
+   squash and burst rays, then settles back — plays on view and on hover.
+   ========================================================================== */
+.adv .tile, .adv li:hover .tile { width: 4rem; height: 4rem; border-radius: 1rem; background: var(--soft); color: var(--black); }
+.ai { width: 3rem; height: 3rem; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ai .a { stroke: var(--red-500); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ai .ray { stroke: var(--black); stroke-dasharray: .001 2; opacity: 0; }
+.ai .sq, .ai .lift, .ai .spin, .ai .slide { transform-box: fill-box; transform-origin: var(--o, 50% 50%); }
+.play .ai .a { animation: ai-draw 2.4s cubic-bezier(.4, 0, .2, 1) var(--d, 0s) both; }
+.play .ai .ray { animation: ai-ray 2.4s ease-out both; }
+.play .ai .sq { animation: ai-squash 2.4s both; }
+.play .ai .lift { animation: ai-lift 2.4s both; }
+.play .ai .spin { animation: ai-spin 2.4s both; }
+.play .ai .slide { animation: ai-slide 2.4s both; }
+@keyframes ai-draw { 0%, 8% { stroke-dashoffset: 1; } 34%, 72% { stroke-dashoffset: 0; } 96%, 100% { stroke-dashoffset: 1; } }
+@keyframes ai-ray {
+  0%, 16% { opacity: 0; stroke-dasharray: .001 2; stroke: var(--black); }
+  22% { opacity: 1; stroke-dasharray: .001 2; stroke: var(--black); }
+  36% { opacity: 1; stroke-dasharray: 1 2; stroke: var(--black); }
+  46% { opacity: 1; stroke-dasharray: 1 2; stroke: var(--red-500); }
+  60% { opacity: 1; stroke-dasharray: .001 2; stroke: var(--red-500); }
+  68%, 100% { opacity: 0; stroke-dasharray: .001 2; stroke: var(--red-500); }
+}
+@keyframes ai-squash {
+  0% { transform: none; animation-timing-function: ease-in; }
+  12% { transform: scale(1.08, .82); animation-timing-function: cubic-bezier(.2, 1.6, .4, 1); }
+  30% { transform: scale(.96, 1.08); animation-timing-function: ease-out; }
+  42%, 100% { transform: none; }
+}
+@keyframes ai-lift {
+  0% { transform: none; animation-timing-function: ease-in; }
+  10% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.2, 1.6, .4, 1); }
+  28% { transform: translateY(-4px); animation-timing-function: ease-in-out; }
+  44%, 100% { transform: none; }
+}
+@keyframes ai-spin {
+  0% { transform: scaleX(1); animation-timing-function: ease-in; }
+  16% { transform: scaleX(.12); animation-timing-function: ease-out; }
+  32% { transform: scaleX(1); animation-timing-function: ease-in; }
+  46% { transform: scaleX(.12); animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); }
+  64%, 100% { transform: scaleX(1); }
+}
+@keyframes ai-slide {
+  0% { transform: none; animation-timing-function: ease-in; }
+  12% { transform: translateX(5px); animation-timing-function: cubic-bezier(.2, 1.7, .4, 1); }
+  36%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ai .a { stroke-dashoffset: 0; } }
+@media (max-width: 767px) {
+  .adv .tile, .adv li:hover .tile { width: 3.5rem; height: 3.5rem; }
+  .ai { width: 2.625rem; height: 2.625rem; }
+  .adv li { grid-template-columns: 3.5rem minmax(0, 1fr); }
+}
