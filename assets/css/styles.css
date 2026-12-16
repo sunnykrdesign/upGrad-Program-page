@@ -705,3 +705,23 @@ details[open] > summary .pm::after { transform: rotate(0); }
 .faculty img { box-shadow: 0 0 0 4px #fff, 0 0 0 6px #FCD5D8; }
 .plans li:first-child { box-shadow: 0 6px 0 #FCD5D8; }
 @media (max-width: 767px) { .hero::before { background: linear-gradient(180deg, rgba(0,0,0,.82), rgba(0,0,0,.7)); } .faculty img { box-shadow: 0 0 0 3px #fff, 0 0 0 4px #FCD5D8; } }
+
+/* Leadership DNA assessment banner (rebuilt in page type and colour instead of a raster image) */
+.dna { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; align-items: stretch; overflow: hidden; border-radius: var(--r-card-lg); background: var(--soft); border: 1px solid #FCD5D8; }
+.dna-body { padding: var(--uG-48); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.dna h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.dna h2 .hl { color: var(--red-500); }
+.dna p { font-size: var(--fs-body); line-height: 1.625rem; color: var(--grey-1); margin-top: var(--uG-12); max-width: 32em; }
+.dna-chips { display: flex; flex-wrap: wrap; gap: var(--uG-8); margin: var(--uG-24) 0 var(--uG-32); }
+.dna-chips li { display: inline-flex; align-items: center; gap: var(--uG-8); height: 2.25rem; padding: 0 var(--uG-16) 0 var(--uG-12); border-radius: var(--r-pill); background: #fff; box-shadow: var(--shadow-xs); font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--black); }
+.dna-chips .icon { color: var(--red-500); stroke-width: 2; }
+.dna > img { width: 100%; height: 100%; min-height: 20rem; object-fit: cover; object-position: 60% 20%; }
+@media (max-width: 900px) { .dna { grid-template-columns: minmax(0, 1fr) 18rem; } .dna-body { padding: var(--uG-32); } }
+@media (max-width: 767px) {
+  .dna { grid-template-columns: minmax(0, 1fr); border-radius: var(--r-card); }
+  .dna > img { order: -1; min-height: 0; height: 13rem; object-position: 50% 15%; }
+  .dna-body { padding: var(--uG-32) var(--uG-20); }
+  .dna h2 { font-size: 1.5rem; line-height: 2rem; }
+  .dna .btn { width: 100%; }
+}
+.banner .dna > img { border-radius: 0; box-shadow: none; max-width: none; margin: 0; }

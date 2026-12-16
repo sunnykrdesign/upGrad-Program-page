@@ -148,7 +148,19 @@
 <!-- BANNER -->
 <div class="banner">
   <div class="wrap">
-    <a href="#"><img src="assets/img/banner-image.jpg" width="800" height="335" loading="lazy" alt="Take the Leadership DNA Assessment. Assess how you think, decide and lead, then explore the academic path designed for leaders like you. 4 questions, scenario-based reflection, personalized leadership insights. Test Me Now."></a>
+    <div class="dna">
+      <div class="dna-body">
+        <h2>Take the <span class="hl">Leadership DNA Assessment</span></h2>
+        <p>Assess how you think, decide, &amp; lead, then explore the academic path designed for leaders like you.</p>
+        <ul class="dna-chips">
+          <li><svg class="icon icon-s" aria-hidden="true"><use href="#i-check"/></svg>4 questions</li>
+          <li><svg class="icon icon-s" aria-hidden="true"><use href="#i-check"/></svg>Scenario-based reflection</li>
+          <li><svg class="icon icon-s" aria-hidden="true"><use href="#i-check"/></svg>Personalized leadership insights</li>
+        </ul>
+        <a href="#" class="btn btn-red">Test Me Now<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <img src="assets/img/banner-photo.jpg" width="748" height="688" loading="lazy" alt="A senior executive at his desk with a tablet">
+    </div>
   </div>
 </div>
 
@@ -615,7 +627,7 @@
   /* Scroll reveal, with a sweep fallback for viewers where IntersectionObserver does not fire */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js');
-    var rv = $$('.sec-head, .who, .elig, .nudge, .banner img, .adv li, .transform, .cred > *, .recog li, .regions li, .wes, .topic, .phase, .perks li, .acc details, .side, .track, .book, .fee, .faculty li, .story, .steps li, .faq > *');
+    var rv = $$('.sec-head, .who, .elig, .nudge, .dna, .adv li, .transform, .cred > *, .recog li, .regions li, .wes, .topic, .phase, .perks li, .acc details, .side, .track, .book, .fee, .faculty li, .story, .steps li, .faq > *');
     var show = function (el) { if (el.classList.contains('in')) return; el.classList.add('in'); setTimeout(function () { el.style.transitionDelay = ''; }, 1200); };
     rv.forEach(function (el) { el.classList.add('rv'); var i = [].indexOf.call(el.parentNode.children, el); el.style.transitionDelay = Math.min(i, 5) * 70 + 'ms'; });
     var sweep = function () { var vh = innerHeight; rv.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < vh - 30 && r.bottom > 0) show(el); }); };
