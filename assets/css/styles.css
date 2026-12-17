@@ -860,3 +860,7 @@ html[data-ai="plain"] .ai .ray { display: none; }
 .subnav-tabs a { color: var(--grey-1); }
 .subnav-tabs a[aria-current="true"] { color: var(--red-shade-1); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .subnav { background: rgba(255,255,255,.96); } }
+
+/* Programs menu button: quiet light pill (not black) so it doesn't compete with the page's actions */
+.hdr-nav .pill { background: var(--grey-6); color: var(--black); }
+.hdr-nav .pill:hover { background: var(--grey-5); color: var(--black); }

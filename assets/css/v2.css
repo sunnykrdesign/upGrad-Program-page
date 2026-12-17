@@ -37,10 +37,10 @@ body { background: #fff; }
 .logo { font-size: 1.75rem; letter-spacing: -0.035em; transition: opacity var(--dur-fast) var(--ease); }
 .logo:hover { opacity: .82; }
 .hdr-nav { gap: 1.75rem; font-size: .9375rem; font-weight: var(--fw-medium); }
-/* Programs: clean flat black pill, label + chevron only */
-.hdr-nav .pill { height: 2.5rem; padding: 0 1rem 0 1.25rem; margin-right: 0; gap: .375rem; color: #fff; background: #111; box-shadow: none; border-radius: 9999px; line-height: 1; transition: background var(--dur-fast) var(--ease); }
+/* Programs: quiet light grey pill, label + chevron only */
+.hdr-nav .pill { height: 2.5rem; padding: 0 1rem 0 1.25rem; margin-right: 0; gap: .375rem; color: var(--black); background: var(--grey-6); box-shadow: none; border-radius: 9999px; line-height: 1; transition: background var(--dur-fast) var(--ease); }
 .hdr-nav .pill .icon { width: 1.125rem; height: 1.125rem; margin-top: 1px; }
-.hdr-nav .pill:hover { background: #2B2B2B; color: #fff; }
+.hdr-nav .pill:hover { background: var(--grey-5); color: var(--black); }
 .hdr-nav .pill:hover .icon { rotate: none; translate: 0 2px; }
 .hdr-nav .pill + a { margin-left: 0; padding-left: 1.75rem; border-left: 1px solid var(--border-default); border-radius: 0; }
 /* Text links: no boxes, a red line draws in under the label */
