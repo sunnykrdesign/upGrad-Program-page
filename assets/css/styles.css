@@ -864,3 +864,14 @@ html[data-ai="plain"] .ai .ray { display: none; }
 /* Programs menu button: quiet light pill (not black) so it doesn't compete with the page's actions */
 .hdr-nav .pill { background: var(--grey-6); color: var(--black); }
 .hdr-nav .pill:hover { background: var(--grey-5); color: var(--black); }
+
+/* Prompt strips, dark theme (review switch: Prompt strips · Dark | Light). Dark pulls attention to these lead prompts. */
+html[data-nudge="dark"] .nudge { background: var(--ink); border-color: transparent; box-shadow: none; }
+html[data-nudge="dark"] .nudge-title { color: #fff; }
+html[data-nudge="dark"] .nudge-body p { color: var(--grey-4); }
+html[data-nudge="dark"] .nudge-ico { --black: #fff; background: rgba(255,255,255,.1); color: #fff; box-shadow: none; }
+html[data-nudge="dark"] .nudge .btn-black { background: #fff; color: #000; }
+html[data-nudge="dark"] .nudge .btn-black:hover { background: var(--grey-5); }
+html[data-nudge="dark"] .nudge .btn-sec { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+html[data-nudge="dark"] .nudge .btn-sec:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+html[data-nudge="dark"] .nudge :focus-visible { outline-color: #fff; }
