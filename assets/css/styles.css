@@ -891,3 +891,7 @@ html[data-nudge="dark"] .nudge :focus-visible { outline-color: #fff; }
   .employers { padding: 1.25rem; overflow-x: auto; }
   .employers img { width: 46rem; max-width: none; }
 }
+
+/* Official Golden Gate University logo in the hero tile */
+.uni-tile img { height: 1.875rem; width: auto; }
+@media (max-width: 767px) { .uni-tile img { height: 1.625rem; } }
