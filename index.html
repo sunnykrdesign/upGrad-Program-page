@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/css/hero.css">
 <script>
 /* Design version (review control): V1 is the base page, V2 layers v2.css on top, V3 adds v3.css (Golden Gate University navy scheme). Applied before first paint. */
-(function () { var v = '3'; try { var s = localStorage.getItem('design-version'); if (s === '1' || s === '2' || s === '3') v = s; } catch (e) {} document.documentElement.setAttribute('data-ver', v); document.getElementById('v2css').disabled = v === '1'; document.getElementById('v3css').disabled = v !== '3'; var hr = 'a'; try { var hs = localStorage.getItem('hero-layout'); if (/^(0|a|b|c|d)$/.test(hs)) hr = hs; } catch (e) {} document.documentElement.setAttribute('data-hero', hr); var n = 'dark'; try { n = localStorage.getItem('strip-theme') === 'light' ? 'light' : 'dark'; } catch (e) {} document.documentElement.setAttribute('data-nudge', n); })();
+(function () { var v = '3'; try { var s = localStorage.getItem('design-version'); if (s === '1' || s === '2' || s === '3') v = s; } catch (e) {} document.documentElement.setAttribute('data-ver', v); document.getElementById('v2css').disabled = v === '1'; document.getElementById('v3css').disabled = v !== '3'; var hr = 'b'; try { var hs = localStorage.getItem('hero-layout'); if (/^(0|a|b|b2|b3|b4|c|d)$/.test(hs)) hr = hs; } catch (e) {} document.documentElement.setAttribute('data-hero', hr); var n = 'dark'; try { n = localStorage.getItem('strip-theme') === 'light' ? 'light' : 'dark'; } catch (e) {} document.documentElement.setAttribute('data-nudge', n); })();
 </script>
 </head>
 <body>
@@ -622,7 +622,7 @@
 </main>
 
 <div class="review">
-  <label class="ver-sw"><span>Hero</span><select id="hero-sel" aria-label="Hero layout"><option value="a">A · Split with photo card</option><option value="b">B · Photo banner</option><option value="c">C · Centred</option><option value="d">D · Full photo, natural</option><option value="0">Original (tinted)</option></select></label>
+  <label class="ver-sw"><span>Hero</span><select id="hero-sel" aria-label="Hero layout"><option value="a">A · Split with photo card</option><option value="b">B1 · Photo banner</option><option value="b2">B2 · Headline on photo</option><option value="b3">B3 · Banner + facts strip</option><option value="b4">B4 · Edge-to-edge band</option><option value="c">C · Centred</option><option value="d">D · Full photo, natural</option><option value="0">Original (tinted)</option></select></label>
   <label class="ver-sw"><span>Design</span><select id="ver" aria-label="Design version"><option value="1">V1</option><option value="2">V2</option><option value="3">V3 · GGU navy</option></select></label>
   <div class="ai-sw" role="group" aria-label="Icon animation (review control)"><span>Icon animation</span><div><button type="button" data-ai-set="on" aria-pressed="true">With splash</button><button type="button" data-ai-set="plain" aria-pressed="false">No splash</button><button type="button" data-ai-set="off" aria-pressed="false">Off</button></div></div>
   <div class="ai-sw" role="group" aria-label="Prompt strip theme (review control)"><span>Prompt strips</span><div><button type="button" data-nudge-set="dark" aria-pressed="true">Dark</button><button type="button" data-nudge-set="light" aria-pressed="false">Light</button></div></div>
