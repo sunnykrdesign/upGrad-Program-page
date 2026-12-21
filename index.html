@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doctor of Business Administration | Golden Gate University | upGrad</title>
 <meta name="description" content="Doctor of Business Administration from Golden Gate University. 100% online, with dedicated research supervision from topic selection to dissertation defense.">
-<meta name="claude:search" content="Program page for the Golden Gate University Doctor of Business Administration (DBA) on upGrad, restyled to the upGrad design system. A review control switches between two visual versions (V1, and a rounder, more premium V2) and sets the icon animation style and whether the prompt strips are dark or light. Covers who it is for, advantages, credentials, global recognition, research topics, program structure, curriculum, dissertation tracks, tuition fee, faculty, graduate stories, how to apply and FAQs. Also called a course page or programme landing page.">
+<meta name="claude:search" content="Program page for the Golden Gate University Doctor of Business Administration (DBA) on upGrad, restyled to the upGrad design system. A review control switches between three visual versions (V1, a rounder V2, and V3 in the Golden Gate University navy colour scheme) and sets the icon animation style and whether the prompt strips are dark or light. Covers who it is for, advantages, credentials, global recognition, research topics, program structure, curriculum, dissertation tracks, tuition fee, faculty, graduate stories, how to apply and FAQs. Also called a course page or programme landing page.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,10 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/v2.css" id="v2css" disabled>
+<link rel="stylesheet" href="assets/css/v3.css" id="v3css" disabled>
 <script>
-/* Design version (review control): V1 is the base page, V2 layers v2.css on top. Applied before first paint. */
-(function () { var v = '1'; try { v = localStorage.getItem('design-ver') === '2' ? '2' : '1'; } catch (e) {} document.documentElement.setAttribute('data-ver', v); document.getElementById('v2css').disabled = v !== '2'; var n = 'dark'; try { n = localStorage.getItem('strip-theme') === 'light' ? 'light' : 'dark'; } catch (e) {} document.documentElement.setAttribute('data-nudge', n); })();
+/* Design version (review control): V1 is the base page, V2 layers v2.css on top, V3 adds v3.css (Golden Gate University navy scheme). Applied before first paint. */
+(function () { var v = '3'; try { var s = localStorage.getItem('design-version'); if (s === '1' || s === '2' || s === '3') v = s; } catch (e) {} document.documentElement.setAttribute('data-ver', v); document.getElementById('v2css').disabled = v === '1'; document.getElementById('v3css').disabled = v !== '3'; var n = 'dark'; try { n = localStorage.getItem('strip-theme') === 'light' ? 'light' : 'dark'; } catch (e) {} document.documentElement.setAttribute('data-nudge', n); })();
 </script>
 </head>
 <body>
@@ -620,7 +621,7 @@
 </main>
 
 <div class="review">
-  <label class="ver-sw"><span>Design</span><select id="ver" aria-label="Design version"><option value="1">V1</option><option value="2">V2</option></select></label>
+  <label class="ver-sw"><span>Design</span><select id="ver" aria-label="Design version"><option value="1">V1</option><option value="2">V2</option><option value="3">V3 · GGU navy</option></select></label>
   <div class="ai-sw" role="group" aria-label="Icon animation (review control)"><span>Icon animation</span><div><button type="button" data-ai-set="on" aria-pressed="true">With splash</button><button type="button" data-ai-set="plain" aria-pressed="false">No splash</button><button type="button" data-ai-set="off" aria-pressed="false">Off</button></div></div>
   <div class="ai-sw" role="group" aria-label="Prompt strip theme (review control)"><span>Prompt strips</span><div><button type="button" data-nudge-set="dark" aria-pressed="true">Dark</button><button type="button" data-nudge-set="light" aria-pressed="false">Light</button></div></div>
 </div>
@@ -679,12 +680,12 @@
 
   /* Design version dropdown */
   (function () {
-    var sel = $('#ver'), root = document.documentElement, link = $('#v2css');
-    sel.value = root.getAttribute('data-ver') === '2' ? '2' : '1';
+    var sel = $('#ver'), root = document.documentElement, l2 = $('#v2css'), l3 = $('#v3css');
+    sel.value = root.getAttribute('data-ver') || '3';
     sel.addEventListener('change', function () {
-      var v = sel.value === '2' ? '2' : '1';
-      root.setAttribute('data-ver', v); link.disabled = v !== '2';
-      try { localStorage.setItem('design-ver', v); } catch (e) {}
+      var v = sel.value;
+      root.setAttribute('data-ver', v); l2.disabled = v === '1'; l3.disabled = v !== '3';
+      try { localStorage.setItem('design-version', v); } catch (e) {}
       setTimeout(function () { dispatchEvent(new Event('resize')); }, 60);
     });
   })();

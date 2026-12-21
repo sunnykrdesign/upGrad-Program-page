@@ -1,0 +1,134 @@
+/* ==========================================================================
+   V3 — Golden Gate University colour scheme.
+   Same layout as V2 (loads after styles.css and v2.css); the accent moves
+   from upGrad red to the university navy used on the live upGrad GGU DBA page:
+   navy #003468 (buttons, highlights), cool grey-blue surfaces #F2F5F7,
+   navy tints, blue-grey lines #99AEC3 / #CCD6E1. upGrad red stays on the logo
+   and Sign Up only.
+   ========================================================================== */
+:root {
+  --navy: #003468; --navy-deep: #002F5E; --navy-night: #001F40; --navy-hover: #0A4A87;
+  --navy-line: #99AEC3; --navy-pale: #CCD6E1; --navy-tint: #F2F5F8; --navy-tint-2: #E6ECF2; --navy-on-dark: #A9C6E8;
+  --upgrad-red: #EE2C3C;
+
+  /* Re-point the accent tokens the page is built on */
+  --red-500: var(--navy); --red-shade-1: var(--navy); --red-shade-2: var(--navy-deep);
+  --red-tint-4: #4D7199; --red-tint-3: var(--navy-on-dark); --red-tint-2: var(--navy-line); --red-tint-1: var(--navy-pale);
+  --red-cta-end: var(--navy-deep);
+  --grad-cta: linear-gradient(180deg, #003468 0%, #002F5E 100%);
+  --pink-500: var(--navy);
+  --soft: var(--navy-tint); --soft-2: var(--navy-tint-2);
+  --bg-accent-1: var(--navy-tint); --bg-mega-card: var(--navy-tint);
+  --surface-alt: #F2F5F7; --panel: #F2F5F7;
+  --ink: var(--navy);
+  --text-highlight: var(--navy);
+  --hair: rgba(0, 52, 104, .10);
+  --border-default: #E3E8EE; --divider: #EDF1F5;
+  --shadow-soft: 0 1px 2px rgba(0, 52, 104, .04), 0 12px 32px rgba(0, 52, 104, .07);
+  --shadow-float: 0 2px 6px rgba(0, 52, 104, .06), 0 24px 56px rgba(0, 52, 104, .12);
+  --lift: 0 2px 6px rgba(0, 52, 104, .05), 0 28px 56px rgba(0, 52, 104, .12);
+}
+
+/* upGrad's own brand marks keep upGrad red */
+.logo { color: var(--upgrad-red); }
+.hdr .btn { background: var(--upgrad-red); color: #fff; border-color: transparent; }
+.hdr .btn:hover { background: #F15663; color: #fff; }
+
+/* ---------- Buttons ---------- */
+.btn-red { background: var(--grad-cta); }
+.btn-red:hover { background: linear-gradient(180deg, #0A4A87 0%, #003468 100%); }
+.btn-red:active { background: var(--navy-night); }
+.btn-black { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+.btn-black:hover { background: var(--navy-tint); color: var(--navy); }
+.btn-sec { border-color: #999; color: var(--grey-1); }
+.btn-sec:hover { border-color: var(--navy); color: var(--navy); }
+
+/* ---------- Navigation ---------- */
+.hdr-nav a::after, .hdr-nav button:not(.pill)::after { background: var(--navy); }
+.hdr-nav .pill { background: var(--navy-tint-2); color: var(--navy); }
+.hdr-nav .pill:hover { background: var(--navy-pale); color: var(--navy); }
+.subnav-name { color: var(--navy); }
+.subnav-tabs a[aria-current="true"] { background: rgba(0, 52, 104, .09); color: var(--navy); }
+.subnav-tabs a:hover { background: rgba(0, 52, 104, .05); }
+
+/* ---------- Hero: navy-tinted photo ---------- */
+.hero { background: var(--navy-night); }
+.hero::before { background: linear-gradient(100deg, rgba(0,26,56,.94) 0%, rgba(0,38,78,.74) 48%, rgba(0,31,64,.30) 100%), linear-gradient(0deg, rgba(0,20,45,.55), rgba(0,20,45,0) 40%); }
+.hero h1 .hl { color: var(--navy-on-dark); }
+.uni-tile { color: var(--navy); }
+.enquiry { box-shadow: 0 40px 80px rgba(0, 20, 45, .42), inset 0 0 0 1px rgba(255,255,255,.7); }
+.enquiry b { color: var(--navy); }
+
+/* ---------- Headings and text accents ---------- */
+.sec-head h2, .faq h2, .dna h2 { color: #0B1B2E; }
+.who-panel h3, .adv h3, .recog h3, .topic h3, .phase h3, .track h3, .wes h3, .side h3, .support h3, .steps h3, .faculty h3, .book h3 { color: #0B1B2E; }
+.price, .plans b { color: var(--navy); }
+.after { background: var(--navy-tint-2); }
+.after b { color: var(--navy); }
+.cred-lead b { color: var(--navy); }
+.topic-meta b { color: var(--navy); }
+.acc .ttl { color: #0B1B2E; }
+
+/* ---------- Surfaces ---------- */
+.nudge { border-color: var(--navy-pale); }
+.nudge-ico { box-shadow: 0 6px 16px rgba(0, 52, 104, .10); }
+.dna { border-color: var(--navy-pale); background: linear-gradient(90deg, #F2F5F7 0%, #F2F5F7 45%, #FFFFFF 100%); }
+.elig { background: var(--navy-tint-2); }
+.elig > .icon { color: var(--navy); }
+.elig b { color: var(--navy); }
+.cred-img { background: linear-gradient(180deg, #F2F5F7 0%, #CCD6E1 100%); }
+.fee:not(.merit) { background: linear-gradient(180deg, #F2F5F7 0%, #CCD6E1 100%); border-color: var(--navy-pale); }
+.eyebrow { background: #fff; color: var(--navy); }
+.plans li { border-color: var(--navy-pale); }
+.plans li:first-child { border-color: var(--navy-line); box-shadow: 0 6px 0 var(--navy-pale); }
+.chips li, .chip { background: var(--navy-tint-2); color: var(--navy); }
+.chip-red { background: var(--navy-tint-2); color: var(--navy); }
+.units { background: var(--navy-tint-2); color: var(--navy); }
+.seg { background: var(--navy-tint-2); }
+.seg button[aria-selected="true"] { background: var(--navy); }
+.regions li:hover { border-color: var(--navy-line); }
+.acc details[open], .qa details[open] { border-color: var(--navy-line); }
+.acc details:hover { border-color: var(--navy-line); }
+.sel button { border-color: var(--navy-pale); }
+.sel button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy-tint-2); color: var(--navy); }
+.stats { background: var(--navy-pale); border-color: var(--navy-pale); }
+.steps i { border-color: var(--navy-line); }
+.steps li::before { border-top-color: var(--navy-line); }
+.faculty img { box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--navy-pale); }
+.support-links a { border-color: var(--navy-line); color: var(--navy); }
+.support-links a:hover { background: var(--navy-tint); }
+.who-tabs { background: #F2F5F7; }
+.tag-new { background: var(--navy); }
+.arrows button { color: var(--navy); }
+
+/* ---------- Dark blocks: university navy ---------- */
+.sec-dark, .transform, .track-dark, .merit { background: linear-gradient(160deg, #003468 0%, #001F40 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 24px 48px rgba(0, 31, 64, .18); }
+.sec-dark { box-shadow: none; }
+.sec-dark .sec-head h2 { color: #fff; }
+.sec-dark .sec-head h2 .hl, .transform h3 span { color: var(--navy-on-dark); }
+.sec-dark .sec-head p, .merit > p, .track-dark > p, .track-dark .caps { color: #C9D6E6; }
+.transform li { color: #fff; border-bottom-color: rgba(255,255,255,.14); }
+.transform .checks .icon, .merit .checks .icon { color: var(--navy-on-dark); }
+.track-dark .caps-red, .merit-top .caps { color: var(--navy-on-dark); }
+.track-dark h3 { color: #fff; }
+.story { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+.story .q { fill: var(--navy-on-dark); }
+.story figcaption small { color: #C9D6E6; }
+/* On navy, the primary button flips to white so it stays the clearest action */
+.merit .btn-red, html[data-nudge="dark"] .nudge .btn-red { background: #fff; color: var(--navy); }
+.merit .btn-red:hover, html[data-nudge="dark"] .nudge .btn-red:hover { background: var(--navy-tint-2); }
+.merit .tag-new, html[data-nudge="dark"] .nudge .tag-new { background: #fff; color: var(--navy); }
+.merit .btn-sec { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+.merit .btn-sec:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
+
+/* Prompt strips in dark theme */
+html[data-nudge="dark"] .nudge { background: linear-gradient(160deg, #003468 0%, #002A54 100%); }
+html[data-nudge="dark"] .nudge-body p { color: #C9D6E6; }
+html[data-nudge="dark"] .nudge .btn-black { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+html[data-nudge="dark"] .nudge .btn-black:hover { background: rgba(255,255,255,.08); border-color: #fff; }
+/* Where a strip already has a white primary button, keep the second one as the white outline */
+html[data-nudge="dark"] .nudge .nudge-cta .btn-black:only-child { background: #fff; color: var(--navy); border-color: #fff; }
+html[data-nudge="dark"] .nudge .nudge-cta .btn-sec + .btn-black { background: #fff; color: var(--navy); border-color: #fff; }
+
+/* Disclaimer and review controls */
+.disc h2 { color: #0B1B2E; }
