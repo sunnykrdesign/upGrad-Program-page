@@ -898,3 +898,5 @@ html[data-nudge="dark"] .nudge :focus-visible { outline-color: #fff; }
 .recog .mark img[src*="wes"] { height: 3.75rem; }
 .recog .mark img[src*="aacsb"] { height: 2.3125rem; }
 .recog .mark strong { font-size: 2.125rem; line-height: 2.5rem; letter-spacing: -0.02em; }
+.recog .mark { height: 4.75rem; }
+.recog .mark img[src*="ggu-alumni"] { height: 4.75rem; }
