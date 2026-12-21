@@ -895,3 +895,4 @@ html[data-nudge="dark"] .nudge :focus-visible { outline-color: #fff; }
 /* Official Golden Gate University logo in the hero tile */
 .uni-tile img { height: 1.875rem; width: auto; }
 @media (max-width: 767px) { .uni-tile img { height: 1.625rem; } }
+.recog .mark img[src*="us-accreditation"] { height: 3.5rem; }
