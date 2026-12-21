@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Hero layout options (review control: Hero · A | B | C | D | Original).
+   All four avoid a colour wash over the whole section. The same content is
+   used in each: breadcrumb, university mark, accreditation chips, headline,
+   intro, snapshot card (4 facts + Brochure / Apply Now) and the bridge photo.
+   --hx is the page gutter that lines the photo up with the content column.
+   ========================================================================== */
+html:not([data-hero="0"]) .hero { --hx: max(var(--page-pad), calc((100% - var(--content-max)) / 2)); }
+
+/* ---------- Shared: light heroes (A, B, C) ---------- */
+html[data-hero="a"] .hero, html[data-hero="b"] .hero, html[data-hero="c"] .hero { color: var(--grey-1); background: #fff; }
+html[data-hero="a"] .hero::before, html[data-hero="b"] .hero::before, html[data-hero="c"] .hero::before { display: none; }
+html[data-hero="a"] .crumbs, html[data-hero="b"] .crumbs, html[data-hero="c"] .crumbs { color: var(--text-meta); }
+html[data-hero="a"] .crumbs a:hover, html[data-hero="b"] .crumbs a:hover, html[data-hero="c"] .crumbs a:hover { color: var(--black); }
+html[data-hero="a"] .crumbs [aria-current], html[data-hero="b"] .crumbs [aria-current], html[data-hero="c"] .crumbs [aria-current] { color: var(--black); }
+html[data-hero="a"] .hero h1, html[data-hero="b"] .hero h1, html[data-hero="c"] .hero h1 { color: #0B1B2E; }
+html[data-hero="a"] .hero h1 .hl, html[data-hero="b"] .hero h1 .hl, html[data-hero="c"] .hero h1 .hl { color: var(--red-500); }
+html[data-hero="a"] .hero-sub, html[data-hero="b"] .hero-sub, html[data-hero="c"] .hero-sub { color: var(--grey-1); }
+html[data-hero="a"] .hero-tag, html[data-hero="b"] .hero-tag, html[data-hero="c"] .hero-tag { color: var(--text-meta); }
+html[data-hero="a"] .hero-tag::before, html[data-hero="b"] .hero-tag::before, html[data-hero="c"] .hero-tag::before { background: var(--grey-4); }
+html[data-hero="a"] .uni-tile, html[data-hero="b"] .uni-tile, html[data-hero="c"] .uni-tile { box-shadow: none; border: 1px solid var(--border-default); }
+html[data-hero="a"] .accr li, html[data-hero="b"] .accr li, html[data-hero="c"] .accr li { background: var(--soft); border-color: transparent; color: var(--grey-1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-hero="a"] .hero-bg, html[data-hero="b"] .hero-bg, html[data-hero="c"] .hero-bg { z-index: 0; border-radius: 2rem; }
+html[data-hero="a"] .hero .wrap, html[data-hero="b"] .hero .wrap, html[data-hero="c"] .hero .wrap { position: relative; z-index: 1; }
+html[data-hero="a"] .enquiry, html[data-hero="b"] .enquiry, html[data-hero="c"] .enquiry { background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.05), 0 24px 56px rgba(0,0,0,.12); }
+
+/* ---------- A · Split: copy left, photo card right with the snapshot floating on it ---------- */
+html[data-hero="a"] .hero { background: linear-gradient(180deg, var(--surface-alt) 0%, #fff 100%); }
+html[data-hero="a"] .hero .wrap { padding-bottom: 4.5rem; }
+html[data-hero="a"] .hero-grid { grid-template-columns: minmax(0, 1fr) 33rem; gap: 4rem; align-items: stretch; margin-top: 2.5rem; min-height: 34rem; }
+html[data-hero="a"] .hero-grid > div { align-self: center; }
+html[data-hero="a"] .hero-bg { inset: auto; right: var(--hx); top: 5.5rem; width: 33rem; height: calc(100% - 10rem); object-position: 38% 50%; }
+html[data-hero="a"] .enquiry { align-self: end; margin: 0 1.25rem 1.25rem; padding: .5rem 1.5rem 1.5rem; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html[data-hero="a"] .enquiry ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+html[data-hero="a"] .enquiry li { padding: 1rem 0; gap: .75rem; }
+html[data-hero="a"] .enquiry li:nth-last-child(-n+2) { border-bottom: 0; }
+html[data-hero="a"] .enquiry .ico { width: 2.5rem; height: 2.5rem; }
+html[data-hero="a"] .enquiry .ai { width: 2rem; height: 2rem; }
+html[data-hero="a"] .enquiry b { font-size: 1rem; line-height: 1.375rem; }
+html[data-hero="a"] .enquiry-cta { margin-top: .75rem; }
+
+/* ---------- B · Photo banner on top, copy below, snapshot card overlapping the photo ---------- */
+html[data-hero="b"] .hero .wrap { padding-bottom: 4.5rem; }
+html[data-hero="b"] .hero-bg { inset: auto; left: var(--hx); top: 4.25rem; width: calc(100% - 2 * var(--hx)); height: 21rem; object-position: 50% 46%; }
+html[data-hero="b"] .hero-grid { margin-top: calc(21rem + 4.5rem); align-items: start; }
+html[data-hero="b"] .enquiry { margin-top: -12.5rem; margin-right: 2rem; }
+html[data-hero="b"] .uni-tile { margin-top: -6.25rem; position: relative; box-shadow: 0 8px 24px rgba(0,0,0,.14); border: 0; }
+html[data-hero="b"] .hero-grid > div { display: flex; flex-direction: column; align-items: flex-start; }
+
+/* ---------- C · Centred copy, facts in one strip, wide photo underneath ---------- */
+html[data-hero="c"] .hero { background: linear-gradient(180deg, var(--surface-alt) 0%, #fff 70%); }
+html[data-hero="c"] .hero .wrap { padding-bottom: 17rem; }
+html[data-hero="c"] .crumbs { justify-content: center; }
+html[data-hero="c"] .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
+html[data-hero="c"] .hero-grid > div { display: flex; flex-direction: column; align-items: center; text-align: center; }
+html[data-hero="c"] .accr { justify-content: center; }
+html[data-hero="c"] .hero h1 { max-width: 16em; }
+html[data-hero="c"] .hero-sub { max-width: 40em; }
+html[data-hero="c"] .hero-tag::after { content: ""; width: 2rem; height: 1px; background: var(--grey-4); }
+html[data-hero="c"] .enquiry { display: flex; align-items: center; gap: 2rem; width: 100%; max-width: 72rem; margin-inline: auto; padding: 1.25rem 1.5rem 1.25rem 2rem; }
+html[data-hero="c"] .enquiry ul { flex: 1; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1.5rem; }
+html[data-hero="c"] .enquiry li { padding: 0; border: 0; gap: .75rem; }
+html[data-hero="c"] .enquiry .ico { width: 2.75rem; height: 2.75rem; }
+html[data-hero="c"] .enquiry .ai { width: 2.125rem; height: 2.125rem; }
+html[data-hero="c"] .enquiry b { font-size: 1rem; line-height: 1.375rem; white-space: nowrap; }
+html[data-hero="c"] .enquiry small { white-space: nowrap; }
+html[data-hero="c"] .enquiry-cta { margin: 0; display: flex; gap: .75rem; flex: none; }
+html[data-hero="c"] .hero-bg { inset: auto; left: var(--hx); bottom: 0; width: calc(100% - 2 * var(--hx)); height: 20rem; border-radius: 2rem 2rem 0 0; object-position: 50% 42%; }
+
+/* ---------- D · Full photo in its natural colours, soft neutral shade only behind the copy ---------- */
+html[data-hero="d"] .hero { background: #111; }
+html[data-hero="d"] .hero::before { background: linear-gradient(90deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.52) 34%, rgba(0,0,0,.12) 62%, rgba(0,0,0,0) 78%), linear-gradient(0deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%); }
+html[data-hero="d"] .hero h1 .hl { color: #fff; text-decoration: underline; text-decoration-color: var(--red-500); text-decoration-thickness: 4px; text-underline-offset: .18em; }
+html[data-hero="d"] .enquiry { background: #fff; box-shadow: 0 32px 68px rgba(0,0,0,.35); }
+html[data-ver="3"][data-hero="d"] .hero h1 .hl { text-decoration-color: #7FB0E8; }
+
+/* ---------- Tablet and mobile: light options stack as photo banner, copy, card ---------- */
+@media (max-width: 1100px) {
+  html[data-hero="a"] .hero-grid { grid-template-columns: minmax(0, 1fr) 27rem; gap: 2.5rem; }
+  html[data-hero="a"] .hero-bg { width: 27rem; }
+  html[data-hero="c"] .enquiry { flex-direction: column; align-items: stretch; gap: 1.25rem; max-width: 44rem; }
+  html[data-hero="c"] .enquiry ul { grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 1.25rem 2rem; }
+  html[data-hero="c"] .enquiry-cta { display: grid; grid-template-columns: 1fr 1fr; }
+  html[data-hero="c"] .hero .wrap { padding-bottom: 14rem; }
+  html[data-hero="c"] .hero-bg { height: 16rem; }
+}
+@media (max-width: 900px) {
+  html[data-hero="a"] .hero, html[data-hero="b"] .hero, html[data-hero="c"] .hero { display: flex; flex-direction: column; background: #fff; }
+  html[data-hero="a"] .hero-bg, html[data-hero="b"] .hero-bg, html[data-hero="c"] .hero-bg { position: static; order: 0; width: calc(100% - 2 * var(--page-pad)); height: 13rem; margin: 1rem var(--page-pad) 0; border-radius: 1.5rem; object-position: 50% 45%; }
+  html[data-hero="a"] .hero .wrap, html[data-hero="b"] .hero .wrap, html[data-hero="c"] .hero .wrap { order: 1; padding-top: 1.25rem; padding-bottom: 2.5rem; }
+  html[data-hero="a"] .hero-grid, html[data-hero="b"] .hero-grid, html[data-hero="c"] .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; min-height: 0; }
+  html[data-hero="a"] .enquiry, html[data-hero="b"] .enquiry, html[data-hero="c"] .enquiry { margin: 0; align-self: stretch; max-width: none; display: block; padding: .25rem 1.25rem 1.25rem; -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; border: 1px solid var(--border-default); box-shadow: 0 12px 28px rgba(0,0,0,.06); }
+  html[data-hero="a"] .enquiry ul, html[data-hero="b"] .enquiry ul, html[data-hero="c"] .enquiry ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; justify-content: stretch; }
+  html[data-hero="a"] .enquiry li, html[data-hero="b"] .enquiry li, html[data-hero="c"] .enquiry li { padding: 1rem 0; border-bottom: 1px solid var(--divider); }
+  html[data-hero="a"] .enquiry li:nth-last-child(-n+2), html[data-hero="b"] .enquiry li:nth-last-child(-n+2), html[data-hero="c"] .enquiry li:nth-last-child(-n+2) { border-bottom: 0; }
+  html[data-hero="c"] .enquiry b { white-space: normal; }
+  html[data-hero="a"] .enquiry-cta, html[data-hero="b"] .enquiry-cta, html[data-hero="c"] .enquiry-cta { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .75rem; }
+  html[data-hero="b"] .uni-tile { margin-top: 0; box-shadow: none; border: 1px solid var(--border-default); }
+  html[data-hero="c"] .hero-grid > div { align-items: flex-start; text-align: left; }
+  html[data-hero="c"] .accr, html[data-hero="c"] .crumbs { justify-content: flex-start; }
+  html[data-hero="c"] .hero-tag::after { display: none; }
+  html[data-hero="d"] .hero::before { background: linear-gradient(180deg, rgba(0,0,0,.72), rgba(0,0,0,.6)); }
+}
