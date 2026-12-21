@@ -896,3 +896,12 @@ html[data-nudge="dark"] .nudge :focus-visible { outline-color: #fff; }
 .uni-tile img { height: 1.875rem; width: auto; }
 @media (max-width: 767px) { .uni-tile img { height: 1.625rem; } }
 .recog .mark img[src*="us-accreditation"] { height: 3.5rem; }
+
+/* Recognition marks, optically balanced: each logo is sized by how much ink it carries, not by a
+   shared height, so the dense U.S. block is smaller and the thin WES outline larger. All four are
+   centred on one line inside the same slot. */
+.recog .mark { height: 4rem; margin-bottom: 1rem; }
+.recog .mark img[src*="us-accreditation"] { height: 2.75rem; }
+.recog .mark img[src*="wes"] { height: 3.75rem; }
+.recog .mark img[src*="aacsb"] { height: 2.3125rem; }
+.recog .mark strong { font-size: 2.125rem; line-height: 2.5rem; letter-spacing: -0.02em; }
