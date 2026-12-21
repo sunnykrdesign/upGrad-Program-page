@@ -884,13 +884,6 @@ html[data-nudge="dark"] .nudge :focus-visible { outline-color: #fff; }
 .recog .mark-navy img { height: 1.875rem; }
 .recog .mark strong { font-size: 2rem; line-height: 2.5rem; }
 .recog h3 { margin-top: 0; }
-.employers { margin: var(--uG-20) 0 0; padding: 1.5rem 2rem 1.75rem; }
-.employers figcaption { margin-bottom: 1rem; }
-.employers img { width: 100%; }
-@media (max-width: 767px) {
-  .employers { padding: 1.25rem; overflow-x: auto; }
-  .employers img { width: 46rem; max-width: none; }
-}
 
 /* Official Golden Gate University logo in the hero tile */
 .uni-tile img { height: 1.875rem; width: auto; }
@@ -905,3 +898,14 @@ html[data-nudge="dark"] .nudge :focus-visible { outline-color: #fff; }
 .recog .mark img[src*="wes"] { height: 3.75rem; }
 .recog .mark img[src*="aacsb"] { height: 2.3125rem; }
 .recog .mark strong { font-size: 2.125rem; line-height: 2.5rem; letter-spacing: -0.02em; }
+
+/* Alumni employers: one row of logos that drifts sideways on its own (pauses on hover or focus) */
+.employers { margin: var(--uG-20) 0 0; padding: 1.5rem 0 1.625rem; overflow: hidden; }
+.employers figcaption { margin: 0 2rem 1rem; }
+.mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+.mq-track { display: flex; width: max-content; animation: mq-slide 90s linear infinite; }
+.mq-track img { height: 2.75rem; width: auto; max-width: none; flex: none; }
+.mq:hover .mq-track, .mq:focus-visible .mq-track { animation-play-state: paused; }
+@keyframes mq-slide { to { transform: translateX(-50%); } }
+@media (max-width: 767px) { .employers figcaption { margin-inline: 1.25rem; } .mq-track img { height: 2.25rem; } .mq-track { animation-duration: 70s; } }
+@media (prefers-reduced-motion: reduce) { .mq { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .mq-track { animation: none; } .mq-track img + img { display: none; } }
